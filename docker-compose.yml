@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: locket
+      POSTGRES_PASSWORD: locket
+      POSTGRES_DB: locket
+    ports:
+      - "5432:5432"
+    volumes:
+      - locket_pgdata:/var/lib/postgresql/data
+
+volumes:
+  locket_pgdata:
